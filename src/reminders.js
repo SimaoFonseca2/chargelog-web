@@ -91,9 +91,13 @@ function ReminderPicker(container, { on = false, date = null, suggestionMs = nul
 
 /* ---------- Delivery ---------- */
 
-function shortcutDateText(ts) {
-  const d = new Date(ts), p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+/**
+ * The Shortcut gets the number of minutes from now (e.g. "240").
+ * It adds that to the current date itself, so no date text has to be parsed
+ * (date parsing depends on the phone's language/region and was unreliable).
+ */
+function shortcutInputText(ts) {
+  return String(Math.max(1, Math.round((ts - Date.now()) / 60e3)));
 }
 
 /** Hands the reminder to iOS. Returns true if the app is leaving for another app. */
@@ -102,7 +106,7 @@ function deliverReminder(session) {
   const method = store.settings.reminder;
   if (method === 'shortcut') {
     const name = store.settings.shortcutName || DEFAULTS.shortcutName;
-    const url = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(shortcutDateText(session.alarm))}`;
+    const url = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(shortcutInputText(session.alarm))}`;
     window.location.href = url;
     return true;
   }

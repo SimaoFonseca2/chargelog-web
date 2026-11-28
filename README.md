@@ -35,11 +35,11 @@ If the repo still has the old native-app build file (`.github/workflows/build-ip
 In ChargeLog, open **Settings → How to set up the Shortcut** and follow the 6 steps. In short:
 
 1. In the **Shortcuts** app, make a new shortcut named exactly **`ChargeLog Reminder`**.
-2. Add **Get Dates from Input** and set its input to **Shortcut Input**.
-3. Add **Add New Reminder** with the text "Check the car (ChargeLog)". Turn on its alert and set the date to **Dates**.
+2. Add **Adjust Date**: **Add** *Shortcut Input* **minutes** to **Current Date**.
+3. Add **Add New Reminder** with the text "Check the car (ChargeLog)". Turn on its alert and set the time to **Adjusted Date**.
 4. Back in ChargeLog, tap **Send a test reminder**. Allow access to Reminders when asked, and a reminder should ring 2 minutes later.
 
-ChargeLog sends the time as text like `2026-11-14 23:05`. If your reminder lands at the wrong time, let me know and I'll change the format.
+ChargeLog sends the number of minutes until the reminder (e.g. `240`), and the Shortcut adds that to the current time. Always test it from ChargeLog: run on its own in Shortcuts, it gets no input and the alert time is invalid.
 
 ## Back up now and then
 

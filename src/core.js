@@ -4,7 +4,7 @@
    ChargeLog web — core: storage, maths, formatting, icons
    ========================================================= */
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const STORAGE_KEY = 'chargelog.v1';
 
 const DEFAULTS = {

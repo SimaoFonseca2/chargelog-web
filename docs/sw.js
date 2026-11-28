@@ -1,5 +1,5 @@
 // ChargeLog service worker: works offline, always tries the network first for updates.
-const CACHE = 'chargelog-v1';
+const CACHE = 'chargelog-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

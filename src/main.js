@@ -122,12 +122,12 @@ function openShortcutHelp() {
       <ol class="steps">
         <li>Open the <b>Shortcuts</b> app and tap <b>+</b> to make a new shortcut.</li>
         <li>Name it exactly <code>${esc(name)}</code>. Tap the name at the top, then <b>Rename</b>.</li>
-        <li>Add the action <b>Get Dates from Input</b>. Tap its input and pick <b>Shortcut Input</b>.</li>
+        <li>Add the action <b>Adjust Date</b>. Set it to <b>Add</b> → tap the number and pick <b>Shortcut Input</b> → change the unit to <b>minutes</b>. The date it adjusts should be <b>Current Date</b>.</li>
         <li>Add the action <b>Add New Reminder</b>. Set the reminder text to <code>Check the car (ChargeLog)</code>.</li>
-        <li>In that action, tap <b>Show More</b> (or the arrow), turn on the alert or <b>Remind Me</b>, and set its date to <b>Dates</b> from step 3.</li>
+        <li>In that action, tap <b>Show More</b> (or the arrow), turn on the alert or <b>Remind Me</b>, and set its time to <b>Adjusted Date</b> from step 3.</li>
         <li>Tap <b>Done</b>. Come back here and tap <b>Send a test reminder</b>. Allow access to Reminders when asked.</li>
       </ol>
-      <p class="small muted" style="margin:10px 0 0">After the Shortcut runs, swipe back or tap the ChargeLog name in the top-left corner to return. To snooze, use the reminder's own options. If you end a charge early, tick the reminder off in Reminders.</p>
+      <p class="small muted" style="margin:10px 0 0">Test it from ChargeLog, not with the ▶ button in Shortcuts. Run on its own, the Shortcut gets no input and the alert time is invalid. After the Shortcut runs, swipe back or tap the ChargeLog name in the top-left corner to return. To snooze, use the reminder's own options. If you end a charge early, tick the reminder off in Reminders.</p>
     </div></div></div>`;
 }
 
